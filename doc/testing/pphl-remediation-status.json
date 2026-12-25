@@ -1,6 +1,6 @@
 {
   "date": "2026-11-05",
-  "status": "implementation_in_progress",
+  "status": "staging_notification_scheduling_batch_verified",
   "branch": "codex/pphl-remediation",
   "constraints": {
     "payments": "mock only, user instruction",
@@ -27,7 +27,7 @@
     "staging_database_publication_regression": "passed, fixtures rolled back",
     "workspace_build": "All workspace packages and all six applications passed with regional substitute interfaces.",
     "workspace_typecheck": "all workspace projects passed",
-    "browser_suite": "74 passed against bfa13c2b / 2b95db57 deployments; player registration detail fixture missing, so that route is not certified",
+    "browser_suite": "74 passed at c725b057; 39 linked detail pages visited. The CI player registration-detail fixture is missing; that route separately passed for the real connected-player fixture in the 12-check browser rehearsal.",
     "manual_membership_staging": "passed: scope, ownership, changed IDs, expiry, append-only decision, idempotency and revocation; fixtures rolled back",
     "atomic_draft_replacement_staging": "passed: failure after delete preserves old drafts; stale snapshot refused; provenance saved atomically; anon/authenticated execution denied",
     "publication_notice_staging": "passed: injected notice failure rolls back publication and notices; retry succeeds; replay does not duplicate",
@@ -40,18 +40,18 @@
       "duration_seconds": 2947,
       "notes": "One obsolete assertion expected an archived league name to remain reserved. Follow-up postflight verifies live names are refused and archived names reusable; original report retained."
     },
-    "connected_browser": "12/12 passed again on 2d0eb1fa across player, captain and organization console, including approved registration detail and foreign-season denial.",
+    "connected_browser": "12/12 passed c725b057, including approved registration detail and foreign-season denial.",
     "manual_membership_browser": "Passed: pending ID, private proof upload, staff verification with evidence provenance, and changed-ID reset",
-    "raw_privacy_and_role_gates": "Passed: captain recruiting redaction, player denial, and player/captain denial at generic admin roster writes",
+    "raw_privacy_and_role_gates": "Six postflight checks passed again at c725b057, including captain recruiting redaction and denied generic roster writes; connected delivery journey also denies player access to global notification totals.",
     "schedule_pagination_staging": "Passed with 134 games, 130 historic results, upcoming/live visibility, newest completed first, all-view order and no duplicate/omitted rows",
     "multi_team_browser": "Passed: staff second-team add; player roster/schedule/stats switch and persistence; forged foreign-team cookie ignored; temporary membership closed",
     "roster_atomicity_staging": "Passed: injected projection failure leaves no orphan history, idempotency scoped to subject, and failed trade preserves original roster; deployed at 37646196.",
     "official_assigner_browser": "Passed all four: game-scoped custom role and raw HTTP privacy gates, busy-window assignment refusal, tentative invitation, own confirmation and assigner notice; fixture accounts removed.",
     "guided_registration_staging": "Passed: atomic rollback, replay, drafts stay closed through cron, and existing form editor releases the draft hold only on explicit publication; editor compatibility deployed 2d0eb1fa.",
     "github_ci": {
-      "commit": "c4b5e541",
+      "commit": "c725b057",
       "result": "success",
-      "url": "https://github.com/sportspulseco-cell/sp/actions/runs/41996715655"
+      "url": "https://github.com/sportspulseco-cell/sp/actions/runs/42021155245"
     },
     "guided_registration_browser": "Passed: league/season/division setup, near-2MB logo upload and oversized refusal, custom question/key persisted, 390/1024/1440px review fit, refresh recovery, draft stays publicly closed, explicit publication reuses form/prices, team fee off and staff-reviewed membership choice retained.",
     "season_overview_staging": "Passed locally: 2,107-registration count without pagination truncation, connected 12-team/36-game/6-final/60-person counts, player denial, bounded response; fixtures rolled back. Deployed and raw HTTP gates passed at 2d0eb1fa.",
@@ -62,14 +62,17 @@
     "notification_connection_staging": "Passed actual NotificationService with a single-connection transaction and poisoned outside DB/repository/dispatchers: recipient and season email-template lookup remain inside the transaction, outbox row stays queued, rollback removes it.",
     "playoff_rules_staging": "Passed actual finalization handler: tied playoff refused, unsupported shootout refused, null override inherits regular no-OT rule, sudden-death playoff override allows overtime completion. Fixtures rolled back; dedicated browser check outstanding.",
     "regional_substitutes_staging": "Passed actual services and transactional outbox: approval required, cross-league same-region matching, other-region exclusion, privacy allowlist, last-slot replay, failed approval/cancellation rollback, changed-position delivery suppression, cancellation closes invitations and opt-out removes consent. All fixtures rolled back. Browser acceptance pending.",
-    "regional_substitutes_browser": "Passed four connected checks again on af7914e4 across player, captain and both staff consoles. All new panels fit 320/375/414/768/1440px, including focused captain request and staff approval queues. Player opt-in, no preapproval invitations/self-approval, cross-league acceptance, guest lineup and privacy/role gates passed. Player Schedule confirmation integration is now implemented locally and awaits deployment/browser check.",
+    "regional_substitutes_browser": "4/4 connected checks passed again at 68adf1c8 across player, captain and both staff consoles, including confirmed substitute games on the player Schedule. Approval, private matching, cross-league acceptance, guest lineup, role gates and 320–1440px fits verified. Those interfaces are unchanged by the subsequent outbox/generator corrections.",
     "bulk_season_copy_browser": "Passed all three operations: two leagues, pause after in-flight copy, reload and resume without duplication, draft/unpublished forms and no live registrations/rosters/games. Cleanup initially used the wrong endpoint; subsequent SDK-verified status endpoints archived both QA leagues and four seasons successfully.",
     "game_detail_bounds": "Passed deployed af7914e4: unrelated directory-person canary absent from initial HTML, correct teams render, explicit name search uses limit 50, injected HTTP 503 is visible and retry returns the person; no assignment made. Fits 320/375/414/768/1440px. One observed game load 1371ms; not a capacity benchmark. Canary removed.",
     "playoff_rules_browser": "Passed deployed 64eae202: separate sudden-death playoff override displayed despite regular no-OT rules; tied finalize disabled and HTTP 422 with winner-required reason; unsupported shootout refused; a logged overtime goal updates the score and staff finalizes 1–0 through the dialog. Isolated QA league/season/game fixtures removed.",
-    "confirmed_substitute_schedule_staging": "Passed: only accepted invitations with a surviving guest attendance appear; unanswered invitations excluded, other invitees cannot see the confirmed game, and regional preferences omitted from the schedule projection. Fixtures rolled back. API/player build and typechecks passed.",
-    "notification_delivery_staging": "Passed actual concurrent workers, expired-lease fencing, provider retry/permanent refusal, signed and replayed/out-of-order callbacks, early callback before send acknowledgment, and receipt RLS. Synthetic rows removed. Real delivery/browser acceptance pending deployment.",
+    "confirmed_substitute_schedule_staging": "Database own-person-only projection passed; confirmed-game player Schedule browser acceptance passed at 68adf1c8.",
+    "notification_delivery_staging": "Passed concurrent workers, expired-lease fencing, retries/permanent refusal, signed/replayed/out-of-order and early callbacks, receipt RLS, and stale game reminder suppression. Synthetic rows removed. Deployed HTTP signature and actual Resend delivered/bounced/complained outcomes verified.",
     "notification_post_commit": "Passed: only successful request IDs wake delivery; failed commands send nothing. Durable worker remains the fallback.",
-    "scheduling_ui": "Implemented selected-division loading, paginated rink options, explicit failed-load/retry states, generation blocked while data is unavailable, stale response guards, focused advanced controls and scheduling route skeletons. Latest deployed browser acceptance pending."
+    "scheduling_ui": "Deployed and browser-verified c725b057: selected-division loading, paginated rink options, truthful failures/retry, same-division state preservation, blackout edit, blocked generation during unavailable data, stale response guards, advanced disclosure, route skeletons and bounded mobile navigation/outbox.",
+    "notification_scheduling_browser": "9/9 connected checks passed at c725b057 across landing, organization, superadmin, captain and player apps using the same season: failed-load/retry, same-division re-selection, selected-division teams, holiday blackout, real solver, publish, actual labelled email delivery, private recipient inboxes/read retry, conflict detector failure/recovery, goal, finalization, persisted stats, result email, 320–1440px fits, summary privacy and mock-payment/no-invoice assertions.",
+    "notification_inbox_pagination": "Both captain and player inboxes passed: 50-row initial bound, failed pagination preserves existing rows, retry appends history. Verified 498e86ea; unchanged in c725b057.",
+    "notification_jobs": "Staging retry and scheduled announcements every minute, game reminders hourly at :15. Dedicated Vault URL/secret. Actual scheduler HTTP 201 verified for minute jobs; authenticated reminder and broadcast sweep calls pass and unauthenticated calls are denied. Production jobs unchanged."
   },
   "deployed": {
     "solver_commit": "a456244bf98b6e3ee0cd566734a45d9ea6154d49",
@@ -91,7 +94,7 @@
   },
   "findings": {
     "F01": "Publication safety deployed to staging; all three divisions published 36 non-overlapping games; database rollback guard verified. Production unchanged.",
-    "F02": "Solver constraints/objective remotely verified. Final retained-game constraints validated, prior division settings restored, and draft replacement atomic with stale-snapshot rejection. Deployed staging Edge + migration; latest UI browser validation pending.",
+    "F02": "Solver constraints/objective remotely verified; retained-game rules, restored division settings, blackout-aware generation and atomic stale-snapshot draft replacement deployed. Latest selected-division/same-selection loading, blackout edit, real generation/publication and failure/retry UI journey passed c725b057.",
     "F03": "real provider explicitly deferred by user; mock status banner implemented; commercial blocker remains",
     "F04": "Closed in staging: strict allowlist and raw captain-response canary test verify no email, DOB, arbitrary metadata, availability free text or private note; ordinary player denied.",
     "F05": "Backend 70-copy/resume rehearsal and two-league browser pause/reload/resume passed without duplicate copies or live records. Draft forms remain unpublished and destination creation rights enforced. Both QA leagues and four seasons archived after correcting the rehearsal cleanup endpoint.",
@@ -99,17 +102,17 @@
     "F07": "Closed in staging: near-2MB logo upload and actual preview passed; oversized file refused with clear message. QA artifacts reference only synthetic archived leagues.",
     "F08": "Closed in staging: playoff override/inheritance and unsupported endings verified in database tests; browser verified winner guidance, tie refusal, goal-driven overtime score and finalization. Regular OT/shootout connected flow also passed.",
     "F09": "Multi-team browser acceptance passed across roster, schedule, stats, reload and foreign-cookie denial. Switching/error feedback deployed.",
-    "F10": "Delivery claims, provider idempotency, signed receipt tracking, bounded outbox reads and post-commit sending implemented and database-tested. Verified sender domain; staging-only webhook prepared and disabled until deployed endpoint verification. Recipient allowlist restricted to user-confirmed inbox and provider simulators. Real delivery acceptance pending.",
+    "F10": "Closed for staging email/in-app acceptance: post-commit delivery, fenced claims, provider idempotency, retries, signed outcome receipts, bounded outbox and recipient inboxes verified. Actual schedule/result email delivery, bounce/complaint and allowlist suppression verified. Retry/announcement/reminder jobs active only on staging. SMS/push remain disabled for this staging acceptance.",
     "F11": "Restricted assigner and official connected browser journey passed all four gates. Invitations tentative by default; personal availability is private and blocks conflicting assignment; own response and assigner notice verified. Deployed 2ae09f3a.",
-    "F12": "Regional staff-reviewed invitation and cross-league volunteer acceptance deployed c4b5e541 and passed connected four-app browser journey. Opt-in, private contacts, eligibility recheck, last-slot replay and cancellation/delivery suppression gates passed. Substitute fee/credit handling explicitly deferred by the user on 2026-11-05 pending PPHL confirmation; temporary behavior creates no charges or credits. Confirmed volunteer games now have an own-person-only player Schedule projection, database verified; latest browser check pending.",
+    "F12": "Regional approval and cross-league acceptance, private contacts, guest lineup and confirmed volunteer games on the player Schedule passed across four apps. Substitute fees/credits remain disabled pending PPHL rules; payments mock.",
     "F13": "Schedule SQL pagination, bounded season overview and game-detail lookup scope deployed and verified. No global team/league/person directory scan on game detail; wider person picker searches in pages of 50 with tested failure/retry and responsive fit. Production-sized load certification remains separate (F15).",
-    "F14": "CI green at c4b5e541 (336 business rules, solver regressions and cross-app browser/role gates). Additional bounded game-detail browser checks passed af7914e4. Remaining acceptance checks tracked separately.",
+    "F14": "CI green at c725b057: 339 business rules, 11 solver regressions and 74 browser/role tests. 39 linked detail pages visited. Connected notification/scheduling flow passed 9/9, broader connected browser 12/12 and raw postflight gates 6/6. Missing CI registration-detail fixture is separately covered by the connected-player check.",
     "F15": "production-sized capacity remains unverified; user retained Free/Hobby",
     "F16": "public viewing scope pending client decision",
     "F17": "Staff-reviewed proof browser verified. New shared game guest and substitute checks reject missing/pending/expired/unreviewed proof through game end and prevent a name-only walk-in bypass; required proof checks deployed 4a01fdf4; new playoff history guard awaiting deployment.",
-    "F18": "calm task-led UI work ongoing",
+    "F18": "Current scheduling and notification UI batch verified: missing captain inbox added, paged recipient history with explicit errors/read retry, guided scheduling controls, failed-data guards, same-division spinner fix, and 320–1440px mobile fit. Broader product polish is not declared complete.",
     "F19": "Closed in staging: generic roster mutations require actual scoped admin permission. Negative raw HTTP gates passed. Atomic admin moves/trades and failure rollback deployed at 37646196."
   },
-  "staging_git_commit": "64eae202",
+  "staging_git_commit": "c725b057",
   "production_git_commit": "9f33a271"
 }

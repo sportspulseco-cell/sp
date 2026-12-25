@@ -1,0 +1,144 @@
+{
+  "date": "2026-11-05",
+  "application_commit": "c725b057",
+  "production_commit": "9f33a27177f54909bb04fd131fe60151f9733324",
+  "target": "staging only",
+  "deployment": "All six intended Vercel projects READY",
+  "constraints": {
+    "payments": "mock",
+    "substitute_fees": "disabled; no fee/credit ledger entries",
+    "supabase": "Free",
+    "vercel": "Hobby",
+    "capacity": "10,000-user / 1,000-operations-per-minute capacity is not certified"
+  },
+  "notification_scheduling_journey": {
+    "tag": "4cdedf08",
+    "checks": [
+      "The landing app opens before the connected staff/captain/player workflow.",
+      "Failed team/blackout loads are visible, cannot look empty, block generation, and recover through retry.",
+      "Division changes load only that division's teams; blackout editing and schedule controls fit mobile through desktop.",
+      "The actual solver creates six draft games and respects the saved holiday blackout before publication.",
+      "Publication delivers a labelled test notice to the confirmed inbox through Resend and a signed callback; retry preserves its provider identity.",
+      "The same published season appears on captain/player schedules and in their own notification inboxes.",
+      "A failed conflict check never reports green; refresh recovers the real no-conflict result.",
+      "A logged goal, staff finalization, rebuilt player stats and a delivered result notice complete the same season flow.",
+      "Staff sees confirmed delivery, players cannot read global delivery totals, and mock payments remain unchanged with no fixture invoices."
+    ],
+    "passed": 9,
+    "mail": [
+      {
+        "notificationId": "0914d518-1ed7-4364-ae1b-1f89f07bbfda",
+        "providerId": "01a1ab87-d260-756b-ab6c-2187c3fed67e",
+        "event": "schedule.published",
+        "outcome": "delivered",
+        "test_label_verified": true,
+        "only_user_confirmed_recipient_verified": true
+      },
+      {
+        "notificationId": "19aebbcd-fe6a-4dee-a5c4-2008f6f6044f",
+        "providerId": "01a1ab88-2546-77ff-8bd4-36241bec0b1b",
+        "event": "game.finalized",
+        "outcome": "delivered",
+        "test_label_verified": true,
+        "only_user_confirmed_recipient_verified": true
+      }
+    ],
+    "outcome": "passed"
+  },
+  "provider_outcomes": {
+    "outcome": "passed",
+    "checks": [
+      {
+        "outcome": "bounced",
+        "notificationId": "54a25cdb-940f-43b3-8fda-b28abdf8a5d2",
+        "providerId": "01a1ab81-819d-7a60-b42e-f7a43f869fd5"
+      },
+      {
+        "outcome": "complained",
+        "notificationId": "d5fd213b-1003-4cbc-84e2-a3ab077db218",
+        "providerId": "01a1ab81-9197-76ed-93a0-02dc07d5d616"
+      },
+      {
+        "outcome": "suppressed",
+        "notificationId": "9e35a8c5-8ac8-40f0-9a02-109f4731e292",
+        "providerId": null
+      }
+    ],
+    "application_commit": "498e86ea"
+  },
+  "inbox_pagination": {
+    "outcome": "passed",
+    "checks": [
+      "team: first page bounded at 50; failed pagination preserves rows; retry appends history.",
+      "player: first page bounded at 50; failed pagination preserves rows; retry appends history."
+    ],
+    "application_commit": "498e86ea"
+  },
+  "regional_substitutes": {
+    "tag": "78d0eb4d",
+    "checks": [
+      "Player opts into goalie invitations in a region through the player app.",
+      "Captain submits for review; players receive no invitations before approval and the captain cannot self-approve.",
+      "The same request appears in both staff consoles; the organization administrator approves it.",
+      "A volunteer from another league accepts, appears once on the guest lineup, and is visible to the captain without exposing contacts; player cannot read the approval queue."
+    ],
+    "passed": 4,
+    "outcome": "passed",
+    "application_commit": "68adf1c8"
+  },
+  "delivery_jobs": {
+    "checks": [
+      "Deployed HTTP endpoint rejects invalid signatures and accepts a correctly signed unknown notification without creating a receipt.",
+      "Staging delivery webhook enabled at the provider.",
+      "Staging-only retry, scheduled-announcement and game-reminder jobs are active; URL and authentication are read from Vault.",
+      "Authenticated /org-admin/broadcast/cron/due succeeds; requests without the cron secret are denied.",
+      "Authenticated /games/cron/reminders succeeds; requests without the cron secret are denied."
+    ],
+    "jobs": [
+      {
+        "jobname": "staging-game-reminders",
+        "schedule": "15 * * * *",
+        "active": true
+      },
+      {
+        "jobname": "staging-notification-delivery",
+        "schedule": "* * * * *",
+        "active": true
+      },
+      {
+        "jobname": "staging-scheduled-broadcasts",
+        "schedule": "* * * * *",
+        "active": true
+      }
+    ]
+  },
+  "business_rules": {
+    "passed": 339,
+    "failed": 0
+  },
+  "staging_database_tests": "Concurrent delivery claims, fenced leases, signed receipts, receipt RLS, provider failures, stale game reminders and stale substitute confirmation passed; fixtures removed or rolled back.",
+  "github_ci": {
+    "id": 42021155245,
+    "status": "success",
+    "application_commit": "c725b057",
+    "url": "https://github.com/sportspulseco-cell/sp/actions/runs/42021155245",
+    "business_rules_passed": 339,
+    "solver_tests_passed": 11,
+    "browser_role_tests_passed": 74,
+    "linked_detail_pages_visited": 39,
+    "missing_fixture": "CI player account has no registration-detail link; a separate connected rostered-player registration detail passed in the 12-check browser rehearsal."
+  },
+  "connected_browser": {
+    "application_commit": "c725b057",
+    "passed": 12,
+    "total": 12,
+    "scope": "Player roster, schedule, stats and registration detail; captain roster and schedule; organization season and foreign-season denial."
+  },
+  "postflight": {
+    "application_commit": "c725b057",
+    "passed": 6,
+    "total": 6
+  },
+  "capacity_limit": "Functional staging acceptance only. Post-commit work and the minute retry sweep each dispatch at most 20 notices per run. Provider throughput and production-scale queue latency need separate validation before commercial launch.",
+  "cleanup": "Verified: synthetic captain profile email restored; temporary rink and pagination notices removed; isolated QA clones archived. Production branch unchanged."
+}
