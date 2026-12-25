@@ -1,22 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { fontVariables } from "@sportspulse/ui/fonts";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { Heartbeat, RouteProgress } from "@sportspulse/ui";
+import "@sportspulse/ui/tokens.css";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap"
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap"
-});
 
 export const metadata: Metadata = {
   title: "SportsPulse — The pulse of every league.",
@@ -45,7 +34,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${jetbrains.variable} dark`}
+      className={`${fontVariables} dark`}
     >
       <body className="bg-bg text-fg antialiased">
         <Suspense fallback={null}>

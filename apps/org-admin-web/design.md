@@ -57,7 +57,7 @@ All colour and font choices in the codebase MUST reference these named tokens. N
 
 ### Colour — dark (`.dark`)
 
-Surfaces shift to near-black (`--bg #050505`, `--surface-1 #0a0a0a`, `--surface-2 #131313`). Foreground inverts (`--fg #ededed`, `--fg-muted #999`, `--fg-subtle #6a6a6a`). Borders darken (`--border #1c1c1c`, `--border-strong #2a2a2a`). Accent brightens (`--accent #7a72ff` for contrast on dark surfaces). Status hues stay legible: success `#46d369`, warning `#f7b955`, error `#ff5050`. Full list lives in `app/globals.css :root` and `.dark`.
+Surfaces shift to near-black (`--bg #050505`, `--surface-1 #0a0a0a`, `--surface-2 #131313`). Foreground inverts (`--fg #ededed`, `--fg-muted #999`, `--fg-subtle #6a6a6a`). Borders darken (`--border #1c1c1c`, `--border-strong #2a2a2a`). Accent brightens (`--accent #7a72ff` for contrast on dark surfaces). Status hues stay legible: success `#46d369`, warning `#f7b955`, error `#ff5050`. Full list lives in `packages/ui/src/tokens.css`.
 
 ### Tint pairs (badges, icon tiles, accent stubs)
 

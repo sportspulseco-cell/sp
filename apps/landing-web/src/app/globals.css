@@ -3,33 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  /* Marketing-only colours. Everything shared comes from tokens.css. */
   :root {
-    /* Editorial dark — matches the apps. Landing is dark-first. */
-    --bg: #050505;
-    --bg-subtle: #0a0a0a;
-    --bg-elev: #0e0e0e;
-    --surface-1: #0a0a0a;
-    --surface-2: #131313;
-
-    --fg: #ededed;
-    --fg-muted: #999999;
-    --fg-subtle: #6a6a6a;
-
-    --border: #1c1c1c;
-    --border-strong: #2a2a2a;
-
-    --accent: #635bff;
-    --accent-fg: #ffffff;
-    --accent-soft: #1d1a3d;
-
-    --success: #46d369;
-    --warning: #f7b955;
-    --error: #ff5050;
-
     --cyan: #22d3ee;
     --cyan-glow: rgba(34, 211, 238, 0.45);
-
-    /* Editorial Futurism — used by /pricing, /leadership, /resources, /contact */
     --navy: #001b3a;
     --navy-deep: #00102a;
     --electric: #00f2ff;
@@ -73,7 +50,7 @@
 
   .bg-radial-fade {
     background:
-      radial-gradient(ellipse at center top, rgba(99, 91, 255, 0.18), transparent 55%),
+      radial-gradient(ellipse at center top, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
       radial-gradient(ellipse at bottom right, rgba(34, 211, 238, 0.10), transparent 50%);
   }
 

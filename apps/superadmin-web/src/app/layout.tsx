@@ -1,21 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import { fontVariables } from "@sportspulse/ui/fonts";
+import "@sportspulse/ui/theme.css";
 import "@sportspulse/ui/guided.css";
 import { Heartbeat, RouteProgress, ThemeProvider } from "@sportspulse/ui";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap"
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap"
-});
 
 export const metadata: Metadata = {
   title: "SportsPulse · Super Admin",
@@ -31,7 +19,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={fontVariables}
     >
       <body className="min-h-screen bg-bg font-sans text-fg antialiased">
         {/* Light by default, as before; the shared top bar now offers

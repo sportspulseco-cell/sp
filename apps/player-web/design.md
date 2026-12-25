@@ -35,7 +35,7 @@ checking in on their team, not admins managing leagues. So:
 ## Tokens, typography, motion
 
 **Defer to [`apps/org-admin-web/design.md`](../org-admin-web/design.md).**
-The CSS in `app/globals.css` mirrors org-admin's values verbatim. Any
+The shared CSS in `packages/ui/src/tokens.css` replaces app copies and carries org-admin's values verbatim. Any
 addition must land in org-admin first, then propagate here — never the
 other way round.
 

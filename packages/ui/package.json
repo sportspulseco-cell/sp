@@ -8,10 +8,15 @@
   "exports": {
     ".": "./src/index.ts",
     "./lib/cn": "./src/lib/cn.ts",
-    "./guided.css": "./src/guided.css"
+    "./guided.css": "./src/guided.css",
+    "./theme.css": "./src/theme.css",
+    "./tokens.css": "./src/tokens.css",
+    "./fonts": "./src/fonts.ts",
+    "./tailwind-preset": "./tailwind-preset.cjs"
   },
   "files": [
-    "src"
+    "src",
+    "tailwind-preset.cjs"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json"
